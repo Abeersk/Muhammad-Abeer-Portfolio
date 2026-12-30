@@ -1,0 +1,530 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design tokens ported from reference.html.
+ * Brand tokens are namespaced (`brand-*`) so they do not collide with
+ * shadcn/ui's semantic `accent` token used for hover surfaces.
+ */
+@theme inline {
+  /* Brand palette (reference.html lines 29-39) */
+  --color-brand-dark: #070a14;
+  --color-brand-panel: #050811;
+  --color-brand-deep: #070b16;
+  --color-brand-card: #0d1322;
+  --color-brand-card-hover: #131c31;
+  --color-brand-accent: #8b5cf6;
+  --color-brand-blue: #3b82f6;
+  --color-brand-cyan: #06b6d4;
+  --color-brand-emerald: #10b981;
+  --color-brand-pink: #ec4899;
+  --color-brand-text: #f3f4f6;
+
+  /* Typography (next/font variables are attached to <html>) */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-mono: var(--font-fira-code), ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, monospace;
+  --font-signature: var(--font-reenie-beanie), cursive;
+  --font-heading: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Reference animations */
+  --animate-pulse-slow: pulseSlow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-glow: glow 3s ease-in-out infinite alternate;
+
+  /* shadcn/ui semantic tokens */
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+}
+
+/*
+ * Dark-only theme mapped onto the reference palette.
+ * Tailwind's default radius scale is intentionally left untouched so
+ * rounded-xl / rounded-2xl / rounded-3xl keep the reference values.
+ */
+:root,
+.dark {
+  --background: #070a14;
+  --foreground: #f3f4f6;
+  --card: #0d1322;
+  --card-foreground: #f3f4f6;
+  --popover: #0d1322;
+  --popover-foreground: #f3f4f6;
+  --primary: #8b5cf6;
+  --primary-foreground: #ffffff;
+  --secondary: #131c31;
+  --secondary-foreground: #f3f4f6;
+  --muted: #131c31;
+  --muted-foreground: #9ca3af;
+  --accent: #131c31;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: #8b5cf6;
+  --chart-1: #8b5cf6;
+  --chart-2: #3b82f6;
+  --chart-3: #06b6d4;
+  --chart-4: #10b981;
+  --chart-5: #ec4899;
+  --radius: 0.75rem;
+  --sidebar: #0d1322;
+  --sidebar-foreground: #f3f4f6;
+  --sidebar-primary: #8b5cf6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #131c31;
+  --sidebar-accent-foreground: #f3f4f6;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-ring: #8b5cf6;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply scroll-smooth font-sans;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+      "Segoe UI", sans-serif;
+    background-color: #070a14;
+    color: #f3f4f6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid #8b5cf6;
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: #9333ea;
+    color: #ffffff;
+  }
+}
+
+@layer components {
+  /* reference.html lines 81-86 */
+  .glass-nav {
+    background-color: rgba(7, 10, 20, 0.88);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transition:
+      background-color 300ms ease,
+      backdrop-filter 300ms ease,
+      -webkit-backdrop-filter 300ms ease,
+      border-color 300ms ease,
+      box-shadow 300ms ease;
+  }
+
+  /* Slightly denser glass once the page scrolls so content behind the sticky
+     navbar cannot reduce link readability. */
+  .glass-nav-scrolled {
+    background-color: rgba(7, 10, 20, 0.96);
+    border-bottom-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 14px 36px -26px rgba(0, 0, 0, 0.95);
+  }
+
+  /* reference.html lines 88-100 */
+  .glass-card {
+    background: rgba(13, 19, 34, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass-card:hover {
+    border-color: rgba(139, 92, 246, 0.42);
+    box-shadow: 0 12px 35px -10px rgba(139, 92, 246, 0.24);
+    transform: translateY(-2px);
+  }
+
+  /* reference.html lines 102-115 */
+  .hero-img-glow {
+    position: relative;
+  }
+
+  .hero-img-glow::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6, #06b6d4, #ec4899);
+    border-radius: 1.5rem;
+    z-index: -1;
+    filter: blur(14px);
+    opacity: 0.75;
+    animation: glow 4s ease-in-out infinite alternate;
+  }
+
+  /* reference.html lines 117-129 */
+  .gradient-text {
+    background: linear-gradient(
+      135deg,
+      #60a5fa 0%,
+      #a78bfa 40%,
+      #38bdf8 80%,
+      #818cf8 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .gradient-btn {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+    box-shadow: 0 4px 20px -2px rgba(139, 92, 246, 0.5);
+  }
+
+  .gradient-btn:hover {
+    box-shadow: 0 6px 24px 0 rgba(139, 92, 246, 0.7);
+  }
+
+  /* Shared compact control used by Agent Core and project visualizations */
+  .signature-control {
+    font: 600 11px Inter, sans-serif;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border: 1px solid #394260;
+    border-radius: 9px;
+    background: #101625;
+    color: #c7d2fe;
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      border-color 0.2s;
+  }
+
+  .signature-control:hover,
+  .signature-control:focus-visible {
+    background: #222b46;
+    border-color: #a78bfa;
+    outline: 2px solid #a78bfa;
+    outline-offset: 2px;
+  }
+
+  .signature-control[aria-pressed="true"] {
+    border-color: #8b5cf6;
+    background: #322352;
+    color: #ffffff;
+  }
+}
+
+/* reference.html lines 256-259 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070a14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Keyframes referenced by theme animations and shared classes */
+@keyframes glow {
+  0% {
+    opacity: 0.5;
+    filter: blur(12px);
+  }
+  100% {
+    opacity: 0.8;
+    filter: blur(20px);
+  }
+}
+
+@keyframes pulseSlow {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* AI Automation Playground: restrained processing-core motion. These classes
+   only mount while playback is running in view with motion allowed. */
+@keyframes playgroundDash {
+  to {
+    stroke-dashoffset: -30;
+  }
+}
+
+@keyframes playgroundSpinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes playgroundSoftPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+.playground-dash {
+  animation: playgroundDash 1.2s linear infinite;
+}
+
+.playground-spin-slow {
+  animation: playgroundSpinSlow 8s linear infinite;
+}
+
+.playground-spin-reverse {
+  animation: playgroundSpinSlow 12s linear infinite reverse;
+}
+
+.playground-soft-pulse {
+  animation: playgroundSoftPulse 1.7s ease-in-out infinite;
+}
+
+/* Brief highlight when "Discuss My Business" transfers requirements to the
+   existing Contact section. */
+@keyframes contactCardHighlight {
+  0% {
+    box-shadow: 0 0 0 0 rgba(129, 140, 248, 0);
+    border-color: rgba(139, 92, 246, 0.3);
+  }
+  22% {
+    box-shadow:
+      0 0 0 3px rgba(129, 140, 248, 0.65),
+      0 0 52px -10px rgba(99, 102, 241, 0.6);
+    border-color: rgba(129, 140, 248, 0.75);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(129, 140, 248, 0);
+    border-color: rgba(139, 92, 246, 0.3);
+  }
+}
+
+.contact-card-highlight {
+  animation: contactCardHighlight 1.8s ease-out 1;
+}
+
+/* Education & Learning Journey timeline: a soft energy pulse glides down the
+   vertical line with a fading blue → indigo → purple trail. The moving
+   animation is only attached while ExperienceTimeline marks the section
+   visible and motion is allowed (`data-timeline-flow="running"`). */
+.timeline-flow {
+  --timeline-flow-cycle: 4800ms;
+  --timeline-flow-trail-height: 96px;
+}
+
+.timeline-flow-pulse {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: var(--timeline-flow-trail-height);
+  border-radius: 9999px;
+  background: linear-gradient(
+    to bottom,
+    rgba(59, 130, 246, 0) 0%,
+    rgba(59, 130, 246, 0.28) 26%,
+    rgba(99, 102, 241, 0.58) 56%,
+    rgba(168, 85, 247, 0.88) 82%,
+    rgba(221, 214, 254, 0.98) 95%,
+    #ffffff 100%
+  );
+  opacity: 0;
+  transform: translate3d(0, calc(-1 * var(--timeline-flow-trail-height)), 0);
+}
+
+.timeline-flow-pulse::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    #ffffff 0%,
+    #ede9fe 40%,
+    rgba(168, 85, 247, 0.86) 68%,
+    rgba(99, 102, 241, 0) 100%
+  );
+  box-shadow:
+    0 0 9px 2px rgba(196, 181, 253, 0.85),
+    0 0 16px 4px rgba(139, 92, 246, 0.32);
+  transform: translate(-50%, 50%);
+}
+
+.timeline-flow-dot[data-tone="blue"] {
+  --timeline-dot-glow: rgba(59, 130, 246, 0.85);
+  --timeline-dot-glow-soft: rgba(59, 130, 246, 0.32);
+  --timeline-dot-halo: rgba(59, 130, 246, 0.26);
+}
+
+.timeline-flow-dot[data-tone="indigo"] {
+  --timeline-dot-glow: rgba(99, 102, 241, 0.85);
+  --timeline-dot-glow-soft: rgba(99, 102, 241, 0.32);
+  --timeline-dot-halo: rgba(99, 102, 241, 0.26);
+}
+
+.timeline-flow-dot[data-tone="purple"] {
+  --timeline-dot-glow: rgba(168, 85, 247, 0.85);
+  --timeline-dot-glow-soft: rgba(168, 85, 247, 0.32);
+  --timeline-dot-halo: rgba(168, 85, 247, 0.26);
+}
+
+.timeline-flow[data-timeline-flow="running"] .timeline-flow-pulse {
+  animation: timelineFlowTravel var(--timeline-flow-cycle) linear infinite;
+  will-change: transform, opacity;
+}
+
+.timeline-flow[data-timeline-flow="running"] .timeline-flow-dot {
+  animation: timelineFlowDot var(--timeline-flow-cycle) linear infinite;
+  animation-delay: var(--timeline-dot-delay, 0ms);
+  will-change: box-shadow, transform;
+}
+
+@keyframes timelineFlowTravel {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, calc(-1 * var(--timeline-flow-trail-height)), 0);
+  }
+  4% {
+    opacity: 1;
+  }
+  46% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+    transform: translate3d(
+      0,
+      calc(var(--timeline-line-height, 0px) - var(--timeline-flow-trail-height)),
+      0
+    );
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(
+      0,
+      calc(var(--timeline-line-height, 0px) - var(--timeline-flow-trail-height)),
+      0
+    );
+  }
+}
+
+@keyframes timelineFlowDot {
+  0% {
+    box-shadow:
+      0 0 0 0 transparent,
+      0 0 0 0 transparent;
+    filter: brightness(1);
+    transform: scale(1);
+  }
+  2.5% {
+    box-shadow:
+      0 0 0 3px var(--timeline-dot-halo),
+      0 0 16px 3px var(--timeline-dot-glow);
+    filter: brightness(1.35);
+    transform: scale(1.18);
+  }
+  7% {
+    box-shadow:
+      0 0 0 5px transparent,
+      0 0 10px 1px var(--timeline-dot-glow-soft);
+    filter: brightness(1.12);
+    transform: scale(1.04);
+  }
+  15%,
+  100% {
+    box-shadow:
+      0 0 0 6px transparent,
+      0 0 0 0 transparent;
+    filter: brightness(1);
+    transform: scale(1);
+  }
+}
+
+/* reference.html lines 272-283, extended to JS-driven smooth scrolling */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Keep a steady ring for the brief highlight instead of animating it. */
+  .contact-card-highlight {
+    animation: none !important;
+    border-color: rgba(129, 140, 248, 0.75);
+    box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.5);
+  }
+
+  /* Keep the timeline's original static line and dots without motion. */
+  .timeline-flow-pulse {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+
+  .timeline-flow-dot {
+    animation: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+    transform: none !important;
+  }
+}

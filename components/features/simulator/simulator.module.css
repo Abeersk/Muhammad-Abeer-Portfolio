@@ -1,0 +1,17 @@
+/* Ported from reference.html lines 131-143 (.wf-node states). */
+
+.node {
+  transition: all 0.25s ease;
+}
+
+.node.nodeActive {
+  border-color: rgba(16, 185, 129, 0.8);
+  background: rgba(16, 185, 129, 0.12);
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.25);
+}
+
+.node.nodeError {
+  border-color: rgba(239, 68, 68, 0.8);
+  background: rgba(239, 68, 68, 0.12);
+  box-shadow: 0 0 18px rgba(239, 68, 68, 0.25);
+}

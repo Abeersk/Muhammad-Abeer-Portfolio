@@ -1,0 +1,181 @@
+.card {
+  overflow: visible;
+}
+
+.map {
+  background: #050811;
+  overflow: hidden;
+}
+
+.edge {
+  transition:
+    stroke 0.3s ease,
+    stroke-opacity 0.3s ease,
+    stroke-width 0.3s ease,
+    filter 0.3s ease;
+}
+
+.edge.isDimmed {
+  stroke-opacity: 0.1;
+}
+
+.edge.isHighlighted {
+  stroke-opacity: 1;
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 7px currentColor);
+}
+
+.pulseEdge {
+  stroke-dasharray: 6 6;
+  animation: dashFlow 1.2s linear infinite;
+}
+
+.nodeGroup {
+  cursor: pointer;
+  outline: none;
+  transition:
+    opacity 0.3s ease,
+    filter 0.3s ease;
+}
+
+.nodeGroup.isDimmed {
+  opacity: 0.42;
+}
+
+.nodeGroup.isActive rect,
+.nodeGroup.isActive circle.agentCoreCircle {
+  stroke-width: 2.4;
+}
+
+.nodeGroup.isActive {
+  filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.5));
+}
+
+.nodeGroup:focus-visible {
+  filter: drop-shadow(0 0 8px #c4b5fd);
+}
+
+.nodeGroup:focus-visible rect,
+.nodeGroup:focus-visible polygon {
+  stroke: #c4b5fd;
+  stroke-width: 2.5;
+}
+
+.coreCircle {
+  animation: coreBreath 3.6s ease-in-out infinite;
+}
+
+.coreRing {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: coreRadar 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.ringDelay {
+  animation-delay: 1.6s;
+}
+
+.motionPaused *,
+.motionPaused *::before,
+.motionPaused *::after {
+  animation-play-state: paused !important;
+}
+
+.inspector {
+  border: 1px solid rgba(56, 189, 248, 0.85);
+  background: rgba(15, 23, 42, 0.95);
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.2);
+}
+
+.inspectorCopy {
+  transition:
+    opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.inspectorCopy.isTransitioning {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.tag {
+  letter-spacing: 0.035em;
+}
+
+.desc {
+  min-height: 3.8em;
+}
+
+.tracePill {
+  transition: all 0.25s ease;
+}
+
+.tracePill.isCurrent {
+  border-color: rgba(56, 189, 248, 0.75);
+  background: rgba(56, 189, 248, 0.14);
+  color: #e0f2fe;
+}
+
+.tracePill.isDone {
+  border-color: rgba(16, 185, 129, 0.5);
+  background: rgba(16, 185, 129, 0.12);
+  color: #a7f3d0;
+}
+
+.hint {
+  color: #94a3b8;
+  font-size: 11px;
+  line-height: 1.55;
+  margin-top: 7px;
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes coreRadar {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.68);
+    opacity: 0;
+  }
+}
+
+@keyframes coreBreath {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.5));
+  }
+  50% {
+    filter: drop-shadow(0 0 22px rgba(56, 189, 248, 0.85));
+  }
+}
+
+@media (max-width: 640px) {
+  .desc {
+    min-height: 0;
+  }
+
+  .hint {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edge,
+  .nodeGroup,
+  .inspectorCopy,
+  .tracePill {
+    transition: none !important;
+  }
+
+  .pulseEdge {
+    animation: none !important;
+  }
+}

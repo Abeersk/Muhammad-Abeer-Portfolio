@@ -1,0 +1,73 @@
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.streams {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.35;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.streamPath {
+  stroke-dasharray: 14 170;
+  animation: streamFlow 10s linear infinite;
+}
+
+.paused .streamPath {
+  animation-play-state: paused;
+}
+
+.blob {
+  position: absolute;
+  width: 24rem;
+  height: 24rem;
+  border-radius: 9999px;
+  filter: blur(64px);
+  animation: heroBlobPulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.blobTop {
+  top: 25%;
+  left: 2.5rem;
+  background: rgba(79, 70, 229, 0.15);
+}
+
+.blobBottom {
+  bottom: 25%;
+  right: 2.5rem;
+  background: rgba(147, 51, 234, 0.15);
+}
+
+.paused .blob {
+  animation-play-state: paused;
+}
+
+@keyframes streamFlow {
+  to {
+    stroke-dashoffset: -368;
+  }
+}
+
+@keyframes heroBlobPulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streamPath {
+    animation: none;
+  }
+
+  .blob {
+    animation: none;
+  }
+}

@@ -1,0 +1,284 @@
+/* Ported from reference.html lines 302-318 (.project-visual and RAG universe). */
+
+.visual {
+  --flow-track-start: #1f2b52;
+  --flow-track-end: #3a4f8a;
+  --flow-packet-core: #a5b4fc;
+  --flow-packet-edge: #818cf8;
+  --flow-packet-glow: rgba(129, 140, 248, 0.6);
+  --flow-packet-glow-strong: rgba(129, 140, 248, 0.85);
+  background: radial-gradient(ellipse at 50% 40%, #17142e, #080c17 85%);
+  border: 1px solid #343550;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.stage {
+  padding: 9px 12px;
+  min-height: 42px;
+  flex: 1 1 90px;
+  max-width: 160px;
+  border-radius: 9px;
+  border: 1px solid #425075;
+  background: #10182b;
+  color: #c7d2fe;
+  font: 600 11px Inter, sans-serif;
+  cursor: pointer;
+  position: relative;
+}
+
+.stage[aria-pressed="true"],
+.stage:focus-visible {
+  background: #292348;
+  border-color: #b8a1ff;
+  box-shadow: 0 0 16px #8b5cf644;
+  outline: none;
+}
+
+/* Keep a visible keyboard outline on top of the active glow. */
+.stage:focus-visible {
+  outline: 2px solid #b8a1ff;
+  outline-offset: 2px;
+}
+
+.wire {
+  font-size: 16px;
+  color: #6c7198;
+  transition: 0.3s;
+}
+
+.wireActive {
+  color: #67e8f9;
+  text-shadow: 0 0 12px #22d3ee;
+}
+
+.layers .stage {
+  transform: skewY(-4deg);
+  box-shadow:
+    0 5px #1b2540,
+    0 7px #333d61;
+}
+
+.circuit .stage {
+  border-radius: 3px;
+  border-color: #2c796e;
+  box-shadow: inset 0 0 12px #0d948820;
+}
+
+.circuit {
+  --flow-track-start: #102e2b;
+  --flow-track-end: #1f5b4d;
+  --flow-packet-core: #6ee7b7;
+  --flow-packet-edge: #34d399;
+  --flow-packet-glow: rgba(52, 211, 153, 0.6);
+  --flow-packet-glow-strong: rgba(52, 211, 153, 0.85);
+}
+
+.circuit .wire {
+  color: #34d399;
+}
+
+/* MCP Server Engineering: lightweight conceptual request-flow diagram. */
+.mcp {
+  --flow-track-start: #1f2b52;
+  --flow-track-end: #2c4b7a;
+  --flow-packet-core: #67e8f9;
+  --flow-packet-edge: #22d3ee;
+  --flow-packet-glow: rgba(34, 211, 238, 0.65);
+  --flow-packet-glow-strong: rgba(34, 211, 238, 0.85);
+  background: radial-gradient(ellipse at 50% 40%, #161943, #070c17 85%);
+  border-color: #2c3a6e;
+}
+
+.mcpFlow {
+  margin-top: 12px;
+}
+
+.mcp .stage {
+  border-radius: 10px;
+  border-color: #324a7a;
+  background: linear-gradient(180deg, #0f1a33, #0b1224);
+  text-align: left;
+  padding: 18px 12px 10px;
+}
+
+.mcp .stage::before {
+  content: "STAGE " attr(data-index);
+  position: absolute;
+  top: 6px;
+  left: 12px;
+  font: 600 8px/1 "Fira Code", ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  color: #7dd3fc;
+  opacity: 0.78;
+}
+
+.mcp .stage[data-state="upcoming"] {
+  opacity: 0.62;
+}
+
+.mcp .stage[data-state="visited"] {
+  opacity: 0.88;
+  border-color: #4f5fa0;
+}
+
+.mcp .stage[data-state="active"] {
+  opacity: 1;
+  background: linear-gradient(180deg, #253266, #1a1f48);
+  border-color: #67e8f9;
+  box-shadow:
+    0 0 0 1px #22d3ee33,
+    0 0 22px -4px #22d3ee88;
+}
+
+.mcp .wire {
+  color: #3f567e;
+}
+
+.mcp .wireActive {
+  color: #67e8f9;
+  text-shadow: 0 0 12px #22d3ee;
+}
+
+/* Shared request-flow rail used by every project visualization. */
+.flowTrack {
+  position: relative;
+  height: 2px;
+  margin: 18px 10px 10px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--flow-track-start),
+    var(--flow-track-end)
+  );
+}
+
+.flowPacket {
+  position: absolute;
+  top: 50%;
+  left: var(--flow-progress, 0%);
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: radial-gradient(
+    circle,
+    #ffffff 0%,
+    var(--flow-packet-core) 45%,
+    var(--flow-packet-edge) 70%,
+    transparent 100%
+  );
+  box-shadow: 0 0 12px 3px var(--flow-packet-glow);
+  transition: left 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.flowPacket[data-status="playing"] {
+  animation: flowPacketPulse 1.3s ease-in-out infinite;
+}
+
+@keyframes flowPacketPulse {
+  50% {
+    box-shadow: 0 0 18px 6px var(--flow-packet-glow-strong);
+  }
+}
+
+.visual p {
+  font-size: 11px;
+  color: #b9c3d9;
+  line-height: 1.5;
+}
+
+.ragSpace {
+  position: relative;
+  height: 152px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: radial-gradient(ellipse, #101c36, #070b16 78%);
+  border: 1px solid #34425c;
+  margin: 12px 0;
+}
+
+.ragDot {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--dot);
+  opacity: 0.48;
+  box-shadow: 0 0 7px var(--dot);
+  transition:
+    opacity 0.4s,
+    transform 0.4s;
+}
+
+.ragSpace[data-active="1"] .ragDot[data-relevant="true"] {
+  opacity: 1;
+  transform: scale(1.75);
+  box-shadow: 0 0 13px #67e8f9;
+}
+
+.ragSpace[data-active="1"] .ragDot:not([data-relevant="true"]) {
+  opacity: 0.14;
+}
+
+.ragLabel {
+  position: absolute;
+  font: 10px monospace;
+  color: #b8c7ea;
+  transform: translate(-50%, -50%);
+  background: #080c17cc;
+  border-radius: 5px;
+  padding: 3px 5px;
+}
+
+/* Local conceptual preview background used on project cards. */
+.previewGrid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(
+    ellipse at 50% 45%,
+    black 20%,
+    transparent 75%
+  );
+  mask-image: radial-gradient(ellipse at 50% 45%, black 20%, transparent 75%);
+}
+
+@media (max-width: 440px) {
+  .visual {
+    padding: 12px;
+  }
+
+  .stage {
+    flex: 1 1 80px;
+  }
+
+  .wire {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage,
+  .ragDot,
+  .wire,
+  .flowPacket {
+    transition: none !important;
+    animation: none !important;
+  }
+}
